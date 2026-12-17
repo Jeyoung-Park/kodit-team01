@@ -2,7 +2,7 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>신용보증 상담 신청서 | 보증노트</title>
+<title>K-보증 초안 작성기 | 보증노트</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f7fb;color:#172742;font:16px system-ui,sans-serif;letter-spacing:-.035em}
@@ -25,8 +25,9 @@ button:hover{background:#eff4fa}
 #copy:disabled{background:#96a6bf;cursor:default}
 .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 label{position:relative;font-size:14px;font-weight:600;color:#35445b}
-input{display:block;width:100%;margin-top:9px;padding:15px;border:1px solid #ccd5e2;border-radius:10px;font:400 16px system-ui;color:#142541}
-input:focus{outline:3px solid #dfebff;border-color:#3072ef}
+select{margin-bottom:18px}
+select,input{display:block;width:100%;margin-top:9px;padding:15px;border:1px solid #ccd5e2;border-radius:10px;font:400 16px system-ui;color:#142541}
+select:focus,input:focus{outline:3px solid #dfebff;border-color:#3072ef}
 #money{padding-right:58px}
 label span{position:absolute;bottom:17px;right:16px;color:#637087}
 #draft{margin:0;background:#f2f6ff;border-radius:12px;padding:23px 26px;font-size:17px;line-height:2;word-break:keep-all;overflow-wrap:anywhere}
@@ -36,16 +37,21 @@ footer{text-align:center;font-size:14px;margin:24px 0 40px}
 </style>
 <header><nav><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path fill="#2463df" d="M16 1 31 6V17Q31 28 16 35Q1 28 1 17V6Z"/><path d="m9 17 5 5 9-10" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>보증노트<small>가상 데이터 체험</small></nav></header>
 <main>
-<div class="hero"><div><h1>신용보증 상담 신청서</h1><p>기업 정보와 필요 자금을 입력하면 아래에 신청서 초안이 바로 작성됩니다.</p></div>
+<div class="hero"><div><h1>K-보증 초안 작성기</h1><p>기업 정보와 필요 자금을 입력하면 아래에 신청서 초안이 바로 작성됩니다.</p></div>
 <svg width="175" height="126" viewBox="0 0 175 126" aria-hidden="true">
 <ellipse cx="90" cy="115" rx="67" ry="7" fill="#e3ebfa"/>
 <g transform="rotate(-10 80 65)"><rect x="34" y="15" width="82" height="95" rx="9" fill="#96baff"/><rect x="44" y="9" width="82" height="102" rx="9" fill="white" stroke="#c9dcff" stroke-width="2"/><path stroke="#3777ef" stroke-width="7" d="M59 31h30"/><path stroke="#d4e2ff" stroke-width="5" d="M59 48h51M59 61h51M59 74h31M59 87h20"/></g>
 <path fill="#2463df" d="M122 50 151 60V80Q151 102 122 114Q93 102 93 80V60Z"/><path d="m110 81 8 8 16-18" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path fill="#80a9fc" d="m145 13 3 9 9 3-9 3-3 9-3-9-9-3 9-3ZM16 66l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg></div>
 <section><div class="row"><h2>기업 정보</h2><button id="reset"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v6h6M3 9a7 7 0 1 1 1 5"/></svg>예시로 복원</button></div>
+<label>예시 기업<select id="example">
+<option data-industry="가구 제조업" data-money="5,000">구름별공방</option>
+<option data-industry="소프트웨어 개발업" data-money="8,000">별빛코드</option>
+<option data-industry="식료품 소매업" data-money="3,000">새봄마켓</option>
+</select></label>
 <div class="fields" id="fields">
-<label>기업명<input id="company" value="구름별공방" placeholder="가상 기업명" maxlength="60" autocomplete="off"></label>
-<label>업종<input id="industry" value="가구 제조업" placeholder="업종 입력" maxlength="60" autocomplete="off"></label>
-<label>필요 자금<input id="money" inputmode="numeric" value="5,000" placeholder="금액 입력" autocomplete="off" aria-label="필요 자금 (만원)"><span>만원</span></label>
+<label>기업명<input id="company" placeholder="가상 기업명" maxlength="60" autocomplete="off"></label>
+<label>업종<input id="industry" placeholder="업종 입력" maxlength="60" autocomplete="off"></label>
+<label>필요 자금<input id="money" inputmode="numeric" placeholder="금액 입력" autocomplete="off" aria-label="필요 자금 (만원)"><span>만원</span></label>
 </div></section>
 <section><div class="row"><h2><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="#2463df" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 2h10l6 6v14H3zM13 2v6h6M7 12h8M7 16h6"/></svg>신청서 초안</h2><button id="copy"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M3 12H2V2h10v1"/></svg><span aria-live="polite">초안 복사</span></button></div>
 <p id="draft" aria-live="polite"></p></section>
@@ -72,11 +78,20 @@ function update(){
 get('fields').oninput=update;
 money.onfocus=()=>{if(/^\d{1,3}(,\d{3})+$/.test(money.value))money.value=money.value.replaceAll(',','')};
 money.onblur=()=>{if(/^\d+$/.test(money.value)&&Number.isSafeInteger(+money.value))money.value=Number(money.value).toLocaleString('ko-KR')};
-get('reset').onclick=()=>{for(const input of [company,industry,money])input.value=input.defaultValue;update()};
+const example=get('example');
+function loadExample(){
+ const option=example.selectedOptions[0];
+ company.value=option.text;
+ industry.value=option.dataset.industry;
+ money.value=option.dataset.money;
+ update();
+}
+example.onchange=loadExample;
+get('reset').onclick=loadExample;
 copy.onclick=async()=>{
  try{await navigator.clipboard.writeText(draft.textContent);copy.lastElementChild.textContent='복사 완료'}
  catch{window.getSelection().selectAllChildren(draft);copy.lastElementChild.textContent='직접 복사해 주세요'}
 };
-update();
+loadExample();
 </script>
 </html>
